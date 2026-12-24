@@ -1,2 +1,2 @@
-import os, json
-print(json.dumps(dict(tool='Systemd_Cgroup_Watcher',load=os.getloadavg())))
+import subprocess
+print(subprocess.check_output(("systemctl","--user","show","lucy.service","-p","MemoryCurrent,MemoryHigh,MemoryMax"),text=True))
